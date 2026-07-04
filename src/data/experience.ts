@@ -1,4 +1,10 @@
 export interface LogEntry {
+  /** short channel name shown on the left of the timing diagram */
+  channel: string;
+  /** "YYYY-MM" — when the signal goes HIGH */
+  start: string;
+  /** "YYYY-MM" (last month, inclusive) or "present" for ongoing roles */
+  end: string;
   dates: string;
   title: string;
   org: string;
@@ -8,6 +14,9 @@ export interface LogEntry {
 
 export const logEntries: LogEntry[] = [
   {
+    channel: "VTELEBYTE",
+    start: "2026-05",
+    end: "2026-06",
     dates: "MAY 2026 — JUN 2026",
     title: "Software Developer Intern",
     org: "VTELEBYTE, AURANGABAD",
@@ -15,6 +24,9 @@ export const logEntries: LogEntry[] = [
     tags: ["PYTHON", "LLM · RAG", "BERT", "FASTAPI", "NEXT.JS"],
   },
   {
+    channel: "IEEE CS",
+    start: "2026-04",
+    end: "present",
     dates: "APR 2026 — PRESENT",
     title: "General Secretary",
     org: "IEEE COMPUTER SOCIETY, VIT CHENNAI",
@@ -22,6 +34,9 @@ export const logEntries: LogEntry[] = [
     tags: ["COMMUNITY", "MENTORING"],
   },
   {
+    channel: "SYNQRON",
+    start: "2026-01",
+    end: "present",
     dates: "JAN 2026 — PRESENT",
     title: "Founding Team Member",
     org: "SYNQRON LABS, CHENNAI",
@@ -29,6 +44,9 @@ export const logEntries: LogEntry[] = [
     tags: ["PRODUCT", "SYSTEMS", "ZERO-TO-ONE"],
   },
   {
+    channel: "TECHNOVIT",
+    start: "2025-09",
+    end: "2025-09",
     dates: "SEP 2025",
     title: "Volunteer",
     org: "TECHNOVIT — TECHNICAL FEST, VIT CHENNAI",
@@ -36,6 +54,9 @@ export const logEntries: LogEntry[] = [
     tags: ["EVENT OPS", "MARKETING", "PARTNERSHIPS"],
   },
   {
+    channel: "CRFTHQ",
+    start: "2025-07",
+    end: "2025-12",
     dates: "JUL 2025 — DEC 2025",
     title: "Business Growth Associate",
     org: "CRFTHQ, INDIA",
@@ -43,6 +64,9 @@ export const logEntries: LogEntry[] = [
     tags: ["OUTREACH", "PARTNERSHIPS", "OPERATIONS"],
   },
   {
+    channel: "VIT B.TECH",
+    start: "2024-07",
+    end: "2028-07",
     dates: "JUL 2024 — JUL 2028",
     title: "B.Tech, Electronics & Computer Engineering",
     org: "VIT CHENNAI",
