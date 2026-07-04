@@ -1,0 +1,266 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f2f1ec;
+  --color-ink: #16180f;
+  --color-ink-soft: #5a5d51;
+  --color-rule: #c9c8be;
+  --color-accent: #2e5e3a;
+  --color-accent-bright: #4c9a5f;
+
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+  --font-body: "Newsreader", "Georgia", serif;
+
+  --ease-journal: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- design tokens as raw variables for hand-written css ---------- */
+:root {
+  --paper: #f2f1ec;
+  --ink: #16180f;
+  --ink-soft: #5a5d51;
+  --rule: #c9c8be;
+  --current: #2e5e3a;
+  --current-bright: #4c9a5f;
+}
+
+/* ---------- base ---------- */
+html {
+  scroll-behavior: smooth;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  /* faint graph-paper grid, 32px cells */
+  background-image:
+    linear-gradient(to right, rgba(22, 24, 15, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(22, 24, 15, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* film-grain noise across the whole page */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  opacity: 0.035;
+  mix-blend-mode: multiply;
+}
+
+::selection {
+  background: var(--current);
+  color: var(--paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--current);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  letter-spacing: -0.015em;
+  font-weight: 550;
+}
+
+/* ---------- structural vocabulary ---------- */
+
+/* hairline rule with perpendicular end ticks, like a dimension line */
+.dim-line {
+  position: relative;
+  height: 1px;
+  background: var(--rule);
+}
+.dim-line::before,
+.dim-line::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  width: 1px;
+  height: 9px;
+  background: var(--rule);
+}
+.dim-line::before {
+  left: 0;
+}
+.dim-line::after {
+  right: 0;
+}
+
+/* link underline that draws in from the left */
+.link-draw {
+  position: relative;
+}
+.link-draw::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  height: 1px;
+  width: 100%;
+  background: var(--current);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-draw:hover::after,
+.link-draw:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* key phrase: green underline that thickens on hover */
+.kp {
+  background-image: linear-gradient(var(--current), var(--current));
+  background-size: 100% 1px;
+  background-position: 0 96%;
+  background-repeat: no-repeat;
+  transition: background-size 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  padding-bottom: 1px;
+}
+.kp:hover {
+  background-size: 100% 3px;
+}
+
+/* blinking block cursor (command palette + hero clock separator) */
+@keyframes blink-block {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+.block-cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.15em;
+  background: var(--current);
+  vertical-align: text-bottom;
+  animation: blink-block 1.1s step-end infinite;
+}
+
+/* node pulse ring for the experience timeline */
+@keyframes node-pulse {
+  0% {
+    transform: scale(0.4);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+.node-ring {
+  animation: node-pulse 1.1s cubic-bezier(0.22, 1, 0.36, 1) 1 both;
+}
+
+/* energized timeline trace glow */
+.trace-glow {
+  filter: drop-shadow(0 0 3.5px rgba(76, 154, 95, 0.65));
+}
+
+/* instrument glyph dash-draw on cell hover */
+@keyframes dash-draw {
+  from {
+    stroke-dashoffset: 60;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.instrument-cell:hover .glyph path,
+.instrument-cell:hover .glyph rect,
+.instrument-cell:hover .glyph circle,
+.instrument-cell:hover .glyph ellipse,
+.instrument-cell:hover .glyph line {
+  stroke: var(--current);
+  stroke-dasharray: 60;
+  animation: dash-draw 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* form field hairline that turns green with a drawing animation on focus */
+.field-line {
+  position: relative;
+}
+.field-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 1px;
+  width: 100%;
+  background: var(--current);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.field-line:focus-within::after {
+  transform: scaleX(1);
+}
+
+/* dotted leader line for the index palette */
+.leader {
+  flex: 1;
+  min-width: 2rem;
+  border-bottom: 1px dotted var(--rule);
+  transform: translateY(-0.28em);
+  margin-inline: 0.5rem;
+}
+
+/* success pulse dot on form confirmation */
+@keyframes soft-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(76, 154, 95, 0.5);
+  }
+  100% {
+    box-shadow: 0 0 0 10px rgba(76, 154, 95, 0);
+  }
+}
+.pulse-dot {
+  animation: soft-pulse 1.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .block-cursor,
+  .node-ring,
+  .pulse-dot {
+    animation: none;
+  }
+  .instrument-cell:hover .glyph path,
+  .instrument-cell:hover .glyph rect,
+  .instrument-cell:hover .glyph circle,
+  .instrument-cell:hover .glyph ellipse,
+  .instrument-cell:hover .glyph line {
+    animation: none;
+    stroke-dasharray: none;
+  }
+}
